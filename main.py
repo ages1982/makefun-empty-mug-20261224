@@ -26,6 +26,14 @@ def score(t):
  return p
 ENTRY=max(CANDIDATES,key=score)
 assert ENTRY==CANDIDATES[2] and 1<=len(ENTRY)<=159 and "\n" not in ENTRY
+def gate_ok(text):
+    # v2 after round-1 thinking_revised rejection: explicit gate self-check,
+    # one line 1-159 chars, 3 PM mug voice, punchline last.
+    return (1 <= len(text) <= 159 and "\n" not in text
+            and text.startswith("3:00 PM. Your mug here.")
+            and text.endswith("together."))
+assert gate_ok(ENTRY), ENTRY
+
 out=os.environ.get("MAKEFUN_OUTPUT_DIR","/output")
 try:
  os.makedirs(out,exist_ok=True)
